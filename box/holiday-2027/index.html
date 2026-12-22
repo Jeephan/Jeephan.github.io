@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2027拼假日历壁纸｜按年假算最强连休与锁屏月历</title>
+  <meta name="description" content="内置2027年官方7大法定节假日与调休补班日，输入你的年假天数一键推荐请X休Y拼假方案，并导出标注个人假期的手机锁屏与全年日历图。" />
+  <meta property="og:title" content="2027拼假日历壁纸｜按年假算最强连休与锁屏月历" />
+  <meta property="og:description" content="根据你的年假额度自动配出2027最长连休，支持点击日历自定义年假，本地无水印导出9:16锁屏与3:4全年日历。" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="hero-top">
+        <span class="official-badge">依据 2027 官方放假安排</span>
+        <span class="local-badge">免登录 · 免费出图</span>
+      </div>
+      <h1 class="hero-title">2027 拼假日历壁纸</h1>
+      <p class="hero-sub">选好你的年假天数，一键算出最长连休，顺手导出专属锁屏日历</p>
+
+      <div class="stats-strip" aria-label="假期统计">
+        <div class="stat-box">
+          <span class="stat-num" id="stat-leave-used">5</span>
+          <span class="stat-label" id="stat-leave-cap">已用年假 / 5天</span>
+        </div>
+        <div class="stat-box stat-highlight">
+          <span class="stat-num" id="stat-total-off">24</span>
+          <span class="stat-label">拼出长假总天数</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="stat-longest">10</span>
+          <span class="stat-label">最长单次连休</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stack">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">1. 我的 2027 年假天数</h2>
+          <button type="button" class="btn-link" id="btn-auto-plan">一键推荐最优拼法</button>
+        </div>
+        <div class="quota-pills" id="quota-pills">
+          <button type="button" class="pill" data-days="3">3 天</button>
+          <button type="button" class="pill is-active" data-days="5">5 天</button>
+          <button type="button" class="pill" data-days="7">7 天</button>
+          <button type="button" class="pill" data-days="10">10 天</button>
+          <button type="button" class="pill" data-days="15">15 天</button>
+        </div>
+        <div class="slider-row">
+          <span class="slider-label">自定义年假</span>
+          <input id="quota-slider" type="range" min="0" max="20" step="1" value="5" />
+          <span class="slider-val" id="quota-val">5 天</span>
+        </div>
+        <div class="warn-banner is-hidden" id="quota-warn">
+          当前已选年假超过设定额度，可取消部分方案或调高年假天数
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. 七大假期拼假方案（点击勾选）</h2>
+          <button type="button" class="btn-link" id="btn-clear-leave">清空年假</button>
+        </div>
+        <div class="holiday-list" id="holiday-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">3. 2027 月历微调（点工作日可加年假）</h2>
+        </div>
+        <div class="month-scroller" id="month-scroller"></div>
+        <div class="legend-row">
+          <span class="legend-item"><i class="dot dot-hol"></i>法定休</span>
+          <span class="legend-item"><i class="dot dot-work"></i>调休班</span>
+          <span class="legend-item"><i class="dot dot-leave"></i>我的年假</span>
+          <span class="legend-item"><i class="dot dot-wknd"></i>周末</span>
+        </div>
+        <div class="cal-weekdays">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="is-wk">六</span><span class="is-wk">日</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p class="cal-footnote" id="cal-footnote">提示：点击任意灰色工作日或橙色补班日，都能直接标记或取消「年假」。</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">4. 生成 2027 专属日历壁纸</h2>
+        </div>
+        <div class="control-block">
+          <span class="ctrl-label">画幅与内容</span>
+          <div class="pill-group" id="format-pills">
+            <button type="button" class="pill is-active" data-fmt="lock-year">9:16 锁屏全年总览</button>
+            <button type="button" class="pill" data-fmt="card-year">3:4 全年放假拼假图</button>
+            <button type="button" class="pill" data-fmt="lock-month">9:16 锁屏单月大字</button>
+            <button type="button" class="pill" data-fmt="card-month">3:4 单月高清月历</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <span class="ctrl-label">配色风格</span>
+          <div class="pill-group" id="theme-pills">
+            <button type="button" class="pill is-active" data-theme="pine">松林治愈绿</button>
+            <button type="button" class="pill" data-theme="cream">暖杏纸本白</button>
+            <button type="button" class="pill" data-theme="sunset">落日微醺橘</button>
+            <button type="button" class="pill" data-theme="night">静谧深夜蓝</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <label class="ctrl-label" for="motto-input">底部签名 / 2027 寄语</label>
+          <input id="motto-input" class="text-input" type="text" maxlength="28" value="2027 · 把年假都留给好风景" placeholder="输入你喜欢的短句" />
+        </div>
+
+        <div class="poster-stage">
+          <canvas id="poster-canvas" width="1080" height="1920"></canvas>
+        </div>
+        <button type="button" class="btn-primary" id="btn-export-wallpaper">保存高清无水印壁纸 / 日历图</button>
+        <p class="export-note">锁屏版顶部已预留手机时间显示安全区，换壁纸不挡日期</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>节假日数据依据《国务院办公厅关于2027年部分节假日安排的通知》 · 本地生成零水印</p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop is-hidden" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">2027 日历图已生成</h3>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" alt="2027日历壁纸预览" />
+        <p class="modal-hint" id="modal-hint">若未自动下载，长按上方图片即可保存到手机相册</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" id="btn-modal-save">再次保存</button>
+        <button type="button" class="btn-secondary" id="btn-modal-close-2">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

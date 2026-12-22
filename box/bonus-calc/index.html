@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>年终奖避坑算账器｜单独vs合并计税与六大盲区测算</title>
+  <meta name="description" content="免费纯本地测算年终奖单独计税与并入综合所得哪种更省税，自动检测六大盲区并算出最优拆分方案，不上传任何薪资信息。" />
+  <meta property="og:title" content="年终奖避坑算账器｜单独vs合并计税与六大盲区测算" />
+  <meta property="og:description" content="输入年终奖与月薪，3秒对比单独计税与合并计税到手差额，预警多发少得盲区并给出最优拆分建议。" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="badge-row">
+        <span class="policy-badge">现行税率 · 延续至 2027.12.31</span>
+        <span class="privacy-badge">纯本地运算 · 薪资不上传</span>
+      </div>
+      <h1 class="page-title">年终奖避坑算账器</h1>
+      <p class="page-sub">3 秒看清单独计税 vs 合并计税差多少钱，避开多发少得陷阱</p>
+    </header>
+
+    <main class="content">
+      <section class="verdict-card" id="verdict-card" aria-live="polite">
+        <div class="verdict-head">
+          <span class="verdict-pill" id="verdict-pill">推荐方案</span>
+          <span class="verdict-save" id="verdict-save">省税 ¥0</span>
+        </div>
+        <h2 class="verdict-title" id="verdict-title">正在测算...</h2>
+        <p class="verdict-desc" id="verdict-desc"></p>
+
+        <div class="compare-grid">
+          <div class="compare-box" id="box-sep">
+            <span class="cmp-label">年终奖单独计税</span>
+            <strong class="cmp-net" id="sep-net">¥0</strong>
+            <span class="cmp-tax" id="sep-tax">个税 ¥0（税率 3%）</span>
+          </div>
+          <div class="compare-box" id="box-mer">
+            <span class="cmp-label">并入年度综合所得</span>
+            <strong class="cmp-net" id="mer-net">¥0</strong>
+            <span class="cmp-tax" id="mer-tax">新增个税 ¥0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="trap-card is-hidden" id="trap-card">
+        <div class="trap-head">
+          <span class="trap-tag">⚠️ 踩中个税盲区预警</span>
+          <strong id="trap-loss">少拿 ¥0</strong>
+        </div>
+        <p class="trap-text" id="trap-text"></p>
+      </section>
+
+      <section class="split-card is-hidden" id="split-card">
+        <div class="split-head">
+          <span class="split-tag">💡 进阶最优拆分参考</span>
+          <strong class="split-gain" id="split-gain">可多到手 ¥0</strong>
+        </div>
+        <p class="split-text" id="split-text"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">1. 输入年终奖与薪资参数</h2>
+          <button type="button" class="reset-btn" id="btn-reset">恢复默认</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-bonus">税前年终奖（元）</label>
+          <input id="input-bonus" class="num-input is-hero" type="number" inputmode="decimal" min="0" max="5000000" step="100" value="38000" />
+          <div class="quick-pills" id="bonus-pills">
+            <button type="button" class="q-pill" data-val="20000">2万</button>
+            <button type="button" class="q-pill" data-val="36000">3.6万</button>
+            <button type="button" class="q-pill is-active" data-val="38000">3.8万(踩坑)</button>
+            <button type="button" class="q-pill" data-val="50000">5万</button>
+            <button type="button" class="q-pill" data-val="100000">10万</button>
+            <button type="button" class="q-pill" data-val="150000">15万(踩坑)</button>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="field-group">
+            <label class="field-label" for="input-salary">税前月薪（元）</label>
+            <input id="input-salary" class="num-input" type="number" inputmode="decimal" min="0" max="500000" step="500" value="12000" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-months">全年发薪月数</label>
+            <input id="input-months" class="num-input" type="number" inputmode="numeric" min="1" max="24" step="1" value="12" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-between">
+            <label class="field-label" for="input-social">每月个人五险一金（元）</label>
+            <div class="mini-rates" id="social-rate-pills">
+              <button type="button" class="mini-pill" data-rate="0.105">按10.5%</button>
+              <button type="button" class="mini-pill" data-rate="0.175">按17.5%</button>
+              <button type="button" class="mini-pill" data-rate="0.225">按22.5%</button>
+            </div>
+          </div>
+          <input id="input-social" class="num-input" type="number" inputmode="decimal" min="0" max="100000" step="100" value="2000" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-special">每月专项附加扣除（元，可点下方快捷累加）</label>
+          <input id="input-special" class="num-input" type="number" inputmode="decimal" min="0" max="30000" step="100" value="1500" />
+          <div class="deduct-chips" id="deduct-chips">
+            <button type="button" class="d-chip is-active" data-amt="1500">租房 +1500</button>
+            <button type="button" class="d-chip" data-amt="1000">房贷 +1000</button>
+            <button type="button" class="d-chip" data-amt="3000">独生赡养 +3000</button>
+            <button type="button" class="d-chip" data-amt="2000">子女教育 +2000</button>
+            <button type="button" class="d-chip" data-amt="2000">婴幼儿 +2000</button>
+            <button type="button" class="d-chip" data-amt="400">继续教育 +400</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. 全年账单核对与长图保存</h2>
+        </div>
+        <div class="ledger-table" id="ledger-table"></div>
+        <div class="export-row">
+          <button type="button" class="btn-primary" id="btn-export-card">保存测算对比长图（3:4）</button>
+        </div>
+        <p class="export-hint">导出卡片仅含测算结果与档位对比，方便自己备忘或在次年个税汇算时对照</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">3. 年终奖六大「多发少得」盲区速查表</h2>
+        </div>
+        <p class="sub-note">当单独计税金额落在以下红色区间时，税率跳档会导致到手金额低于上一档上限：</p>
+        <div class="zones-list" id="zones-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>依据财政部税务总局公告（2023年第30号，延续至2027年底）测算，实际纳税以个人所得税 App 汇算结果为准</p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop is-hidden" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">年终奖测算卡片已生成</h3>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <canvas id="export-canvas" width="1080" height="1440" class="is-hidden-canvas"></canvas>
+        <img id="modal-img" alt="年终奖测算结果卡片" />
+        <p class="modal-hint" id="modal-hint">若未自动下载，长按上方图片即可保存到手机相册</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" id="btn-modal-save">再次保存</button>
+        <button type="button" class="btn-secondary" id="btn-modal-close-2">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
