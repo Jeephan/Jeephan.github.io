@@ -1,0 +1,79 @@
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE6EE"/>
+      <stop offset="52%" stop-color="#FFF5E9"/>
+      <stop offset="100%" stop-color="#FFD6E4"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF7FA"/>
+    </linearGradient>
+    <linearGradient id="pinkCell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF89AC"/>
+      <stop offset="100%" stop-color="#FF5E8E"/>
+    </linearGradient>
+    <linearGradient id="peachCell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD1A9"/>
+      <stop offset="100%" stop-color="#FFAB8E"/>
+    </linearGradient>
+    <linearGradient id="butterCell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEBA8"/>
+      <stop offset="100%" stop-color="#FFD57E"/>
+    </linearGradient>
+    <linearGradient id="lilacCell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DEC8FF"/>
+      <stop offset="100%" stop-color="#C6A6FF"/>
+    </linearGradient>
+    <linearGradient id="mintCell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BCEFD9"/>
+      <stop offset="100%" stop-color="#8FDDC0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#E87A98" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+
+  <!-- Ambient cute dots -->
+  <circle cx="84" cy="96" r="14" fill="#FFB3C8" opacity="0.55"/>
+  <circle cx="432" cy="112" r="18" fill="#FFD996" opacity="0.65"/>
+  <circle cx="96" cy="424" r="16" fill="#D4C2FF" opacity="0.55"/>
+  <circle cx="424" cy="416" r="12" fill="#A6E8CE" opacity="0.65"/>
+
+  <!-- White cream rounded card -->
+  <rect x="86" y="102" width="340" height="332" rx="54" fill="url(#cardGrad)" stroke="#F8D2DF" stroke-width="6" filter="url(#softShadow)"/>
+
+  <!-- Cute bow on top -->
+  <g transform="translate(256, 98)">
+    <path d="M-8,0 C-42,-36 -74,-18 -64,8 C-56,28 -26,20 -8,6 Z" fill="#FF6B94" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M8,0 C42,-36 74,-18 64,8 C56,28 26,20 8,6 Z" fill="#FF6B94" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="0" cy="4" r="15" fill="#FF89AC" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+
+  <!-- 3x3 kawaii macaron grid -->
+  <g transform="translate(128, 142)">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="76" height="76" rx="20" fill="url(#pinkCell)"/>
+    <rect x="90" y="0" width="76" height="76" rx="20" fill="url(#peachCell)"/>
+    <rect x="180" y="0" width="76" height="76" rx="20" fill="url(#butterCell)"/>
+
+    <!-- Row 2 -->
+    <rect x="0" y="90" width="76" height="76" rx="20" fill="url(#lilacCell)"/>
+    <rect x="90" y="90" width="76" height="76" rx="20" fill="url(#pinkCell)"/>
+    <rect x="180" y="90" width="76" height="76" rx="20" fill="url(#mintCell)"/>
+
+    <!-- Row 3 -->
+    <rect x="0" y="180" width="76" height="76" rx="20" fill="url(#butterCell)"/>
+    <rect x="90" y="180" width="76" height="76" rx="20" fill="url(#peachCell)"/>
+    <rect x="180" y="180" width="76" height="76" rx="20" fill="url(#lilacCell)"/>
+
+    <!-- Cute heart inside center tile -->
+    <path d="M128,144 C128,144 106,130 106,118 C106,110 112,105 119,105 C123.5,105 126.5,108 128,111 C129.5,108 132.5,105 137,105 C144,105 150,110 150,118 C150,130 128,144 128,144 Z" fill="#FFFFFF"/>
+
+    <!-- Tiny sparkles on corners -->
+    <path d="M38,24 L41,34 L51,37 L41,40 L38,50 L35,40 L25,37 L35,34 Z" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M218,204 L221,214 L231,217 L221,220 L218,230 L215,220 L205,217 L215,214 Z" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+</svg>

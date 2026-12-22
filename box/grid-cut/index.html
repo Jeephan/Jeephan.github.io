@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>奶油九宫格切图｜朋友圈六宫格九宫格无水印切图</title>
+  <meta name="description" content="精致可爱的纯本地切图小工具，一张美照秒切朋友圈九宫格、六宫格、三宫格，支持爱心花朵异形切图、缝隙补偿、氛围滤镜与倒序存相册，免费免登录零水印。" />
+  <meta property="og:title" content="奶油九宫格切图｜朋友圈六宫格九宫格无水印切图" />
+  <meta property="og:description" content="免登录零水印！把一张照片轻松切成朋友圈九宫格/六宫格，支持异形遮罩、朋友圈实景预览与倒序存图。" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部可爱手账风招牌 -->
+    <header class="hero-header">
+      <div class="hero-pills">
+        <span class="pill-tag pill-berry">
+          <svg class="inline-ico" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 17.2s-6.4-4-6.4-8.3A3.7 3.7 0 0 1 10 6.5a3.7 3.7 0 0 1 6.4 2.4c0 4.3-6.4 8.3-6.4 8.3z" fill="currentColor"/>
+          </svg>
+          朋友圈切图手账
+        </span>
+        <span class="pill-tag pill-mint">纯本地处理 · 零水印</span>
+      </div>
+      <div class="brand-line">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 44 44">
+            <rect x="2" y="6" width="40" height="36" rx="12" fill="#FFF0F5" stroke="#FFB7CE" stroke-width="2"/>
+            <path d="M22 7 C17 2 11 4 12 9 C13 12 18 11 22 9 C26 11 31 12 32 9 C33 4 27 2 22 7 Z" fill="#FF6B94"/>
+            <rect x="9" y="14" width="7" height="7" rx="2.5" fill="#FF7FA4"/>
+            <rect x="18.5" y="14" width="7" height="7" rx="2.5" fill="#FFB997"/>
+            <rect x="28" y="14" width="7" height="7" rx="2.5" fill="#FFD97D"/>
+            <rect x="9" y="23.5" width="7" height="7" rx="2.5" fill="#C9A8FF"/>
+            <rect x="18.5" y="23.5" width="7" height="7" rx="2.5" fill="#FF6B94"/>
+            <rect x="28" y="23.5" width="7" height="7" rx="2.5" fill="#8EDDC0"/>
+            <rect x="9" y="33" width="7" height="4" rx="2" fill="#FFD97D"/>
+            <rect x="18.5" y="33" width="7" height="4" rx="2" fill="#FFB997"/>
+            <rect x="28" y="33" width="7" height="4" rx="2" fill="#C9A8FF"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1 class="app-title">奶油九宫格切图</h1>
+          <p class="app-sub">一张美照秒切六宫格、九宫格，朋友圈超省心</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- 预览与交互构图卡片 -->
+      <section class="card stage-card" aria-label="画布构图与预览">
+        <div class="stage-topbar">
+          <div class="view-switch" role="tablist" aria-label="视图切换">
+            <button type="button" class="view-tab is-active" id="tab-edit" data-view="edit" role="tab" aria-selected="true">构图切割</button>
+            <button type="button" class="view-tab" id="tab-moments" data-view="moments" role="tab" aria-selected="false">朋友圈实景</button>
+          </div>
+          <span class="layout-badge" id="layout-badge">九宫格 · 9 张</span>
+        </div>
+
+        <!-- 编辑态：可拖拽画布 -->
+        <div class="editor-view" id="view-edit">
+          <div class="canvas-frame" id="canvas-frame">
+            <canvas id="preview-canvas" width="900" height="900"></canvas>
+            <div class="drag-badge" id="drag-badge">单指拖动调位置 · 绝不切到脸</div>
+          </div>
+
+          <div class="transform-bar">
+            <div class="zoom-wrap">
+              <span class="mini-label">缩放</span>
+              <input id="zoom-range" class="cute-range" type="range" min="100" max="260" step="1" value="100" aria-label="图片缩放比例" />
+              <span class="zoom-val" id="zoom-val">100%</span>
+            </div>
+            <div class="quick-tools">
+              <button type="button" class="chip-btn" id="btn-rotate" title="顺时针旋转90度">旋转90°</button>
+              <button type="button" class="chip-btn" id="btn-reset" title="重置构图居中">居中复原</button>
+              <button type="button" class="chip-btn chip-warm" id="btn-demo" title="切换示例美图">换示例图</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 朋友圈实景模拟预览 -->
+        <div class="moments-view is-hidden" id="view-moments">
+          <div class="moments-card">
+            <div class="moments-avatar" aria-hidden="true">🍓</div>
+            <div class="moments-body">
+              <div class="moments-name">今天也要可可爱爱</div>
+              <div class="moments-text">刚切好的今日份氛围感大图，一整张拼起来太治愈啦 ✨</div>
+              <div class="moments-grid" id="moments-grid"></div>
+              <div class="moments-meta">
+                <span>刚刚 · 奶油九宫格切图</span>
+                <span class="moments-dots">••</span>
+              </div>
+            </div>
+          </div>
+          <p class="moments-tip">以上为微信朋友圈发出后的真实格缝排布效果，可回到「构图切割」继续微调哦～</p>
+        </div>
+
+        <!-- 核心动作按钮 -->
+        <div class="primary-actions">
+          <label class="btn btn-upload" for="photo-file-input">
+            <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="2.5" y="4" width="15" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="7.2" cy="8.2" r="1.4" fill="currentColor"/>
+              <path d="M4.5 14l3.5-3.4 2.5 2.4 2.4-2.2 2.6 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="upload-btn-text">选一张美照</span>
+            <input id="photo-file-input" type="file" accept="image/*" class="sr-input" />
+          </label>
+          <button type="button" class="btn btn-primary" id="btn-slice">
+            <span id="slice-btn-text">立即切出 9 张原图</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 第一面板：宫格版式选择 -->
+      <section class="card panel-card">
+        <div class="card-head">
+          <h2 class="card-title">1. 选择宫格版式</h2>
+          <span class="card-sub">六宫格 · 九宫格一键切换</span>
+        </div>
+        <div class="layout-grid" id="layout-pills">
+          <button type="button" class="layout-opt is-active" data-layout="3x3">
+            <span class="mini-grid g-3x3" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="opt-name">九宫格</span>
+            <span class="opt-desc">3×3 经典满屏</span>
+          </button>
+          <button type="button" class="layout-opt" data-layout="3x2">
+            <span class="mini-grid g-3x2" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="opt-name">六宫格横版</span>
+            <span class="opt-desc">3×2 电影氛围</span>
+          </button>
+          <button type="button" class="layout-opt" data-layout="2x3">
+            <span class="mini-grid g-2x3" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="opt-name">六宫格竖版</span>
+            <span class="opt-desc">2×3 穿搭显高</span>
+          </button>
+          <button type="button" class="layout-opt" data-layout="3x1">
+            <span class="mini-grid g-3x1" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="opt-name">三宫格横幅</span>
+            <span class="opt-desc">3×1 宽屏连图</span>
+          </button>
+          <button type="button" class="layout-opt" data-layout="2x2">
+            <span class="mini-grid g-2x2" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="opt-name">四宫格</span>
+            <span class="opt-desc">2×2 软萌轻拼</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 第二面板：精致创意装饰 -->
+      <section class="card panel-card">
+        <div class="card-head">
+          <h2 class="card-title">2. 精致风格与创意玩法</h2>
+          <span class="card-sub">异形遮罩 · 滤镜 · 白缝补偿</span>
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">创意切割形状</div>
+          <div class="pill-row" id="shape-pills">
+            <button type="button" class="style-pill is-active" data-shape="full">标准全满</button>
+            <button type="button" class="style-pill" data-shape="rounded">奶油圆角</button>
+            <button type="button" class="style-pill" data-shape="heart">心形镂空</button>
+            <button type="button" class="style-pill" data-shape="flower">花朵云端</button>
+            <button type="button" class="style-pill" data-shape="polaroid">拍立得白边</button>
+          </div>
+        </div>
+
+        <div class="control-block" id="bg-color-block">
+          <div class="control-label">留白底色（异形/圆角/拍立得生效）</div>
+          <div class="swatch-row" id="bg-swatches">
+            <button type="button" class="swatch is-active" data-bg="#FFFFFF" title="牛奶白"><span style="background:#FFFFFF;"></span><i>牛奶白</i></button>
+            <button type="button" class="swatch" data-bg="#FFE9F0" title="草莓粉"><span style="background:#FFE9F0;"></span><i>草莓粉</i></button>
+            <button type="button" class="swatch" data-bg="#FFF4D6" title="芝士黄"><span style="background:#FFF4D6;"></span><i>芝士黄</i></button>
+            <button type="button" class="swatch" data-bg="#F0E8FF" title="香芋紫"><span style="background:#F0E8FF;"></span><i>香芋紫</i></button>
+            <button type="button" class="swatch" data-bg="#E6F6EC" title="薄荷奶"><span style="background:#E6F6EC;"></span><i>薄荷奶</i></button>
+            <button type="button" class="swatch" data-bg="#231B1E" title="可可黑"><span style="background:#231B1E;"></span><i>可可黑</i></button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">氛围感少女滤镜</div>
+          <div class="pill-row" id="filter-pills">
+            <button type="button" class="style-pill is-active" data-filter="none">原图清透</button>
+            <button type="button" class="style-pill" data-filter="cream">奶油柔光</button>
+            <button type="button" class="style-pill" data-filter="peach">蜜桃甜颜</button>
+            <button type="button" class="style-pill" data-filter="fuji">日杂富士</button>
+            <button type="button" class="style-pill" data-filter="sunset">落日胶片</button>
+            <button type="button" class="style-pill" data-filter="mono">温柔黑白</button>
+          </div>
+        </div>
+
+        <div class="toggle-grid">
+          <button type="button" class="toggle-card is-on" id="toggle-gap" aria-pressed="true">
+            <span class="toggle-info">
+              <strong>朋友圈缝隙补偿</strong>
+              <small>自动扣掉格子白缝，线条不断层</small>
+            </span>
+            <span class="switch-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="toggle-card is-on" id="toggle-guide" aria-pressed="true">
+            <span class="toggle-info">
+              <strong>预览序号角标</strong>
+              <small>仅作防错提示，导出绝无水印</small>
+            </span>
+            <span class="switch-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 第三面板：切图结果与防错保存区 -->
+      <section class="card panel-card result-card" id="result-section" aria-label="切图导出结果">
+        <div class="card-head">
+          <h2 class="card-title">3. 切图结果与顺序保存</h2>
+          <span class="count-pill" id="result-count">已生成 9 张无水印原图</span>
+        </div>
+
+        <div class="order-box">
+          <div class="order-pills" id="order-pills">
+            <button type="button" class="order-pill is-active" data-order="reverse">推荐：倒序存相册（9→1）</button>
+            <button type="button" class="order-pill" data-order="forward">正序保存（1→9）</button>
+          </div>
+          <p class="order-hint" id="order-hint">倒序保存后，相册最新的图就是第 1 张，发朋友圈直接顺手连点前 9 张就能完美拼齐！</p>
+        </div>
+
+        <div class="slice-grid" id="slice-grid"></div>
+
+        <div class="export-actions">
+          <button type="button" class="btn btn-primary btn-block" id="btn-save-all">一键保存全部 9 张（无水印）</button>
+          <button type="button" class="btn btn-post-xhs is-hidden" id="btn-post-note">一键带图发小红书笔记 ✨</button>
+        </div>
+        <p class="export-footnote">点上方任意小图也可单独保存或长按存相册 · 每张输出 900×900 高清原图</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>自己手搓的免费可爱小工具 · 零广告零水印 · 照片仅在本机本地切图绝不上传</p>
+    </footer>
+  </div>
+
+  <!-- 单张大图查看与长按保存弹窗 -->
+  <div class="modal-backdrop is-hidden" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">第 1 张高清原图（无水印）</h3>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-preview-img" alt="切图单张预览" />
+        <p class="modal-hint" id="modal-hint">若未自动下载，直接长按上方图片即可保存到手机相册</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btn-modal-save">保存这一张</button>
+        <button type="button" class="btn btn-soft" id="btn-modal-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
