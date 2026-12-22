@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>时光小票与年度12宫格｜本地无水印年度存档工具</title>
+  <meta name="description" content="免费免登录、纯本地无水印生成2026十二月胶片相册墙与复古热敏纸人生小票，照片不上传服务器，手机端一键保存超清图。" />
+  <meta property="og:title" content="时光小票与年度12宫格｜本地无水印年度存档工具" />
+  <meta property="og:description" content="导入12张月度照片自动排版3:4超清胶片墙，或打印一张专属2026复古年度人生小票，全程本地处理不上传。" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-row">
+        <span class="brand-badge">2026 年度存档</span>
+        <span class="privacy-chip">纯本地合成 · 不上传照片</span>
+      </div>
+      <h1 class="app-title">时光小票与年度12宫格</h1>
+      <p class="app-sub">无水印免登录，把这一年的照片和回忆装进一张图</p>
+      <nav class="mode-tabs" role="tablist" aria-label="模式切换">
+        <button type="button" class="mode-tab is-active" id="tab-grid" data-mode="grid" role="tab" aria-selected="true">十二月胶片墙</button>
+        <button type="button" class="mode-tab" id="tab-receipt" data-mode="receipt" role="tab" aria-selected="false">年度人生小票</button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="preview-card" aria-label="实时预览">
+        <div class="preview-stage" id="preview-stage">
+          <canvas id="preview-canvas" width="1080" height="1440"></canvas>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-export">保存超清无水印图片</button>
+          <button type="button" class="btn btn-ghost" id="btn-demo">填入示例看看</button>
+        </div>
+        <p class="export-tip" id="export-tip">导出尺寸 1080×1440（3:4 竖版），发笔记与朋友圈无需裁剪</p>
+      </section>
+
+      <section class="panel" id="panel-grid">
+        <div class="panel-block">
+          <div class="block-head">
+            <h2 class="block-title">1. 导入照片</h2>
+            <span class="count-pill" id="photo-count">已选 0 / 12 张</span>
+          </div>
+          <div class="upload-row">
+            <label class="btn btn-accent upload-label" for="batch-file-input">
+              批量选图（自动按顺序填入）
+              <input id="batch-file-input" type="file" accept="image/*" multiple class="sr-input" />
+            </label>
+            <button type="button" class="btn btn-subtle" id="btn-clear-photos">清空照片</button>
+          </div>
+          <p class="hint-text">点击下方任意月份格子，可单独替换或补充该月照片；所有图片均自动居中裁剪不变形。</p>
+          <div class="slot-grid" id="slot-grid"></div>
+          <input id="single-file-input" type="file" accept="image/*" class="sr-input" />
+        </div>
+
+        <div class="panel-block">
+          <h2 class="block-title">2. 版式与风格</h2>
+          <div class="control-group">
+            <span class="control-label">宫格布局</span>
+            <div class="pill-row" id="grid-layout-pills">
+              <button type="button" class="pill is-active" data-layout="12">12宫格（3×4全年）</button>
+              <button type="button" class="pill" data-layout="9">9宫格（3×3精选）</button>
+              <button type="button" class="pill" data-layout="4">4宫格（2×2四季）</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">海报配色</span>
+            <div class="pill-row" id="grid-theme-pills">
+              <button type="button" class="pill is-active" data-theme="warm">暖米胶片</button>
+              <button type="button" class="pill" data-theme="cinema">暗夜影院</button>
+              <button type="button" class="pill" data-theme="journal">奶油手账</button>
+              <button type="button" class="pill" data-theme="minimal">极简白边</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">月份角标</span>
+            <div class="pill-row" id="stamp-style-pills">
+              <button type="button" class="pill is-active" data-stamp="en">01 JAN</button>
+              <button type="button" class="pill" data-stamp="zh">一月</button>
+              <button type="button" class="pill" data-stamp="none">隐藏</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2 class="block-title">3. 标题与落款</h2>
+          <div class="field-row">
+            <label class="field-label" for="grid-title-input">主标题</label>
+            <input id="grid-title-input" class="text-input" type="text" maxlength="24" value="2026 · 我的年度十二月" placeholder="输入主标题" />
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="grid-sub-input">副标题 / 署名</label>
+            <input id="grid-sub-input" class="text-input" type="text" maxlength="34" value="把散落的日常，装进这一整年" placeholder="输入副标题或个人落款" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel is-hidden" id="panel-receipt">
+        <div class="panel-block">
+          <h2 class="block-title">1. 快速选个小票人设</h2>
+          <div class="pill-row" id="receipt-preset-pills">
+            <button type="button" class="pill is-active" data-preset="worker">打工人松弛版</button>
+            <button type="button" class="pill" data-preset="student">校园期末冲刺版</button>
+            <button type="button" class="pill" data-preset="life">生活收藏家版</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2 class="block-title">2. 纸张质感与抬头</h2>
+          <div class="control-group">
+            <span class="control-label">小票纸色</span>
+            <div class="pill-row" id="receipt-theme-pills">
+              <button type="button" class="pill is-active" data-rtheme="thermal">热敏原白</button>
+              <button type="button" class="pill" data-rtheme="kraft">复古牛皮</button>
+              <button type="button" class="pill" data-rtheme="blush">樱花粉票</button>
+              <button type="button" class="pill" data-rtheme="mint">薄荷青纸</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="receipt-shop-input">小票店名</label>
+            <input id="receipt-shop-input" class="text-input" type="text" maxlength="20" value="2026 年度生活便利店" />
+          </div>
+          <div class="field-row two-col">
+            <div>
+              <label class="field-label" for="receipt-user-input">顾客昵称</label>
+              <input id="receipt-user-input" class="text-input" type="text" maxlength="14" value="努力生活的我" />
+            </div>
+            <div>
+              <label class="field-label" for="receipt-tags-input">年度关键词（空格分隔）</label>
+              <input id="receipt-tags-input" class="text-input" type="text" maxlength="24" value="松弛 攒钱 看海" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="block-head">
+            <h2 class="block-title">3. 年度收获明细</h2>
+            <button type="button" class="btn btn-subtle btn-sm" id="btn-add-item">+ 加一条</button>
+          </div>
+          <div class="receipt-items-editor" id="receipt-items-editor"></div>
+          <div class="field-row">
+            <label class="field-label" for="receipt-wish-input">2027 新年寄语</label>
+            <input id="receipt-wish-input" class="text-input" type="text" maxlength="38" value="2027 愿望：身体健康 · 按时下班 · 钱包鼓囊" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>自己手搓的免费小工具 · 零广告零水印 · 全部合成均在设备本地完成</p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop is-hidden" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">图片已生成（无水印原图）</h3>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-preview-img" alt="生成的年度存档图片" />
+        <p class="modal-hint" id="modal-hint">若浏览器未自动下载，直接长按上方图片即可保存到手机相册</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btn-modal-action">再次保存 / 下载</button>
+        <button type="button" class="btn btn-subtle" id="btn-modal-close-2">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

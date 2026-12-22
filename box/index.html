@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>手搓实用小工具箱｜免登录 · 免费 · 纯本地运行</title>
+  <meta name="description" content="一个爱折腾的普通人手搓的生活与职场实用网页小工具合集：年度12宫格与人生小票、2027拼假日历壁纸、年终奖避坑算账器。" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #F6F3EC;
+      color: #1F1D1A;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      padding: 28px 16px 48px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 620px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: #1F1D1A;
+      color: #FFFDF9;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .lead { font-size: 14px; color: #6B635B; margin-bottom: 24px; }
+    .grid { display: flex; flex-direction: column; }
+    .tool-card {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      background: #FFFDF9;
+      border: 1px solid #E5DDD0;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(31, 29, 26, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tool-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(31, 29, 26, 0.09); }
+    .tool-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+    .tool-info { flex: 1; }
+    .tool-name { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .tool-desc { font-size: 13px; color: #6B635B; margin-bottom: 6px; }
+    .tool-tags { display: flex; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      margin-top: 2px;
+      background: #F1EAE0;
+      color: #4A433B;
+    }
+    .arrow { font-size: 20px; color: #A0958A; margin-left: 8px; }
+    footer { text-align: center; font-size: 12px; color: #8A8076; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">手搓小工具合集</span>
+    <h1>遇到麻烦，就自己做个小工具</h1>
+    <p class="lead">所有工具均免注册、免登录、免费无水印，图片和账目全在本地浏览器处理，不上传服务器。</p>
+
+    <div class="grid">
+      <a class="tool-card" href="./year-card/">
+        <img class="tool-icon" src="./year-card/icon.svg" alt="时光小票与年度12宫格图标" />
+        <div class="tool-info">
+          <div class="tool-name">时光小票与年度12宫格</div>
+          <div class="tool-desc">本地拼 2026 十二月胶片墙 + 打印复古热敏纸年度人生小票，一键出 3:4 无水印超清图。</div>
+          <div class="tool-tags">
+            <span class="tag">年度总结</span>
+            <span class="tag">12宫格无水印</span>
+            <span class="tag">人生小票</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="tool-card" href="./holiday-2027/">
+        <img class="tool-icon" src="./holiday-2027/icon.svg" alt="2027拼假日历壁纸图标" />
+        <div class="tool-info">
+          <div class="tool-name">2027 拼假日历壁纸</div>
+          <div class="tool-desc">按你的年假天数一键配出请 X 休 Y 最强连休，支持自定义点选年假并导出 9:16 锁屏日历。</div>
+          <div class="tool-tags">
+            <span class="tag">2027官方调休</span>
+            <span class="tag">拼假计算</span>
+            <span class="tag">锁屏壁纸</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="tool-card" href="./bonus-calc/">
+        <img class="tool-icon" src="./bonus-calc/icon.svg" alt="年终奖避坑算账器图标" />
+        <div class="tool-info">
+          <div class="tool-name">年终奖避坑算账器</div>
+          <div class="tool-desc">3 秒对比单独计税与合并计税差额，预警六大多发少得盲区并算出最优拆分方案。</div>
+          <div class="tool-tags">
+            <span class="tag">个税测算</span>
+            <span class="tag">六大盲区</span>
+            <span class="tag">最优拆分</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <footer>
+      <p>小红书 @🐮🐴技术猿 · 有想要的小工具欢迎去评论区留言</p>
+    </footer>
+  </div>
+</body>
+</html>
