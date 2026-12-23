@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>星愿圣诞树｜输入名字生成你的专属圣诞树</title>
+  <meta name="description" content="精致少女风专属圣诞树生成器，输入名字生成独一无二的飘雪亮灯圣诞树、专属编号与好运签，支持情侣/闺蜜/上岸模式、DIY挂饰与3:4海报/9:16锁屏壁纸/1:1头像零水印导出。" />
+  <meta property="og:title" content="星愿圣诞树｜输入名字生成你的专属圣诞树" />
+  <meta property="og:description" content="免登录零水印！输入名字定制独一无二的专属圣诞树，支持5款梦幻主题、蝴蝶结树顶饰、亲手挂饰与高清锁屏壁纸导出。" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="hero-pills">
+        <span class="pill-tag pill-rose">
+          <svg class="inline-ico" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 1.8 L12.2 7.5 L18.2 10 L12.2 12.5 L10 18.2 L7.8 12.5 L1.8 10 L7.8 7.5 Z" fill="currentColor"/>
+          </svg>
+          2026 圣诞限定
+        </span>
+        <span class="pill-tag pill-gold">名字专属编号 · 零水印高清</span>
+      </div>
+      <div class="brand-line">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="#462244"/>
+            <path d="M24 10 L26.4 15.2 L31.6 17.6 L26.4 20 L24 25.2 L21.6 20 L16.4 17.6 L21.6 15.2 Z" fill="#FFE082"/>
+            <path d="M24 18 L34 31 L14 31 Z" fill="#FFD3E3"/>
+            <path d="M24 25 L37 39 L11 39 Z" fill="#F29FBE"/>
+            <rect x="21.5" y="39" width="5" height="5" rx="1.5" fill="#B57564"/>
+            <circle cx="21" cy="29" r="2" fill="#FFF3B8"/>
+            <circle cx="28" cy="34" r="2.2" fill="#FF5C8D"/>
+            <circle cx="19" cy="36" r="1.8" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1 class="app-title">星愿圣诞树</h1>
+          <p class="app-sub">输入名字，点亮一棵只属于你的冬日圣诞树</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="card stage-card" aria-label="专属圣诞树动态舞台">
+        <div class="stage-topbar">
+          <div class="ratio-switch" id="ratio-switch" role="tablist" aria-label="画幅比例切换">
+            <button type="button" class="ratio-tab is-active" data-ratio="3:4" role="tab" aria-selected="true">3:4 晒图</button>
+            <button type="button" class="ratio-tab" data-ratio="9:16" role="tab" aria-selected="false">9:16 锁屏</button>
+            <button type="button" class="ratio-tab" data-ratio="1:1" role="tab" aria-selected="false">1:1 头像</button>
+          </div>
+          <span class="tree-serial-pill" id="tree-serial">No.1225-0728</span>
+        </div>
+
+        <div class="canvas-stage-wrap" id="canvas-stage-wrap">
+          <div class="canvas-shell is-ratio-34" id="canvas-shell">
+            <canvas id="tree-canvas" width="720" height="960"></canvas>
+            <div class="lockscreen-overlay is-hidden" id="lockscreen-overlay" aria-hidden="true">
+              <div class="lock-date">12月25日 星期五</div>
+              <div class="lock-time">12:25</div>
+              <div class="lock-note">时钟安全区预览（导出不含此字）</div>
+            </div>
+            <div class="stage-hint" id="stage-hint">点树身挂饰 · 点夜空唤流星</div>
+          </div>
+        </div>
+
+        <div class="fortune-bar">
+          <div class="fortune-left">
+            <span class="fortune-badge" id="fortune-title">星愿甜梦树</span>
+            <span class="fortune-score" id="fortune-score">好运值 99%</span>
+          </div>
+          <div class="stage-mini-btns">
+            <button type="button" class="mini-chip mini-wish" id="btn-meteor">唤流星 ✨</button>
+            <button type="button" class="mini-chip" id="btn-shake">随机换装</button>
+            <button type="button" class="mini-chip is-hidden" id="btn-lock-preview">预览锁屏时间</button>
+          </div>
+        </div>
+
+        <div class="primary-actions">
+          <button type="button" class="btn btn-primary" id="btn-save-image">
+            <span id="save-btn-text">保存高清 3:4 晒图海报</span>
+          </button>
+          <button type="button" class="btn btn-post-xhs is-hidden" id="btn-post-note">一键带图发小红书 ✨</button>
+        </div>
+        <p class="save-sub-tip" id="save-sub-tip">1080×1440 高清无水印 PNG · 纯本地生成，手机长按也能存</p>
+      </section>
+
+      <section class="card panel-card">
+        <div class="card-head">
+          <h2 class="card-title">1. 写下你的名字，生成专属树</h2>
+          <span class="card-sub">每个名字独一无二</span>
+        </div>
+
+        <div class="mode-pills" id="mode-pills">
+          <button type="button" class="mode-pill is-active" data-mode="solo">我的专属</button>
+          <button type="button" class="mode-pill" data-mode="couple">情侣双人</button>
+          <button type="button" class="mode-pill" data-mode="bestie">闺蜜贴贴</button>
+          <button type="button" class="mode-pill" data-mode="exam">上岸好运</button>
+          <button type="button" class="mode-pill" data-mode="wish">新年许愿</button>
+        </div>
+
+        <div class="input-group" id="name-inputs">
+          <div class="field-row">
+            <label class="field-label" id="label-name1" for="input-name1">你的名字 / 昵称</label>
+            <div class="input-with-btn">
+              <input id="input-name1" class="cute-input" type="text" maxlength="14" value="林小鹿" placeholder="输入名字、英文名或昵称" />
+              <button type="button" class="inline-btn" id="btn-random-name">灵感</button>
+            </div>
+          </div>
+          <div class="field-row is-hidden" id="row-name2">
+            <label class="field-label" id="label-name2" for="input-name2">TA 的名字</label>
+            <input id="input-name2" class="cute-input" type="text" maxlength="14" value="阿辰" placeholder="输入另一半或闺蜜昵称" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="label-line">
+            <label class="field-label" for="input-blessing">树下圣诞签语</label>
+            <button type="button" class="text-link-btn" id="btn-random-wish">换一句浪漫签语 ↻</button>
+          </div>
+          <input id="input-blessing" class="cute-input" type="text" maxlength="28" value="愿你岁岁常欢愉，星河与好运皆奔你而来" placeholder="写一句送给自己或TA的圣诞祝福" />
+        </div>
+      </section>
+
+      <section class="card panel-card">
+        <div class="card-head">
+          <h2 class="card-title">2. 挑选梦幻配色与树顶饰</h2>
+          <span class="card-sub">5 套高颜值少女主题</span>
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">圣诞氛围主题</div>
+          <div class="theme-grid" id="theme-grid">
+            <button type="button" class="theme-card is-active" data-theme="rose-snow">
+              <span class="theme-dot td-rose" aria-hidden="true"></span>
+              <span class="theme-name">玫瑰雪夜</span>
+              <span class="theme-tag">粉雪甜梦</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="cream-berry">
+              <span class="theme-dot td-cream" aria-hidden="true"></span>
+              <span class="theme-name">奶霜莓果</span>
+              <span class="theme-tag">韩系奶油</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="starry-pine">
+              <span class="theme-dot td-pine" aria-hidden="true"></span>
+              <span class="theme-name">星河松林</span>
+              <span class="theme-tag">电影经典</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="aurora-lilac">
+              <span class="theme-dot td-lilac" aria-hidden="true"></span>
+              <span class="theme-name">极光紫晶</span>
+              <span class="theme-tag">梦幻星云</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="mint-frost">
+              <span class="theme-dot td-mint" aria-hidden="true"></span>
+              <span class="theme-name">薄荷冬日</span>
+              <span class="theme-tag">冰晶清透</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">树顶精致星饰</div>
+          <div class="pill-row" id="topper-pills">
+            <button type="button" class="style-pill is-active" data-topper="star">八芒星光</button>
+            <button type="button" class="style-pill" data-topper="bow">丝绒大蝴蝶结</button>
+            <button type="button" class="style-pill" data-topper="crown">珍珠小皇冠</button>
+            <button type="button" class="style-pill" data-topper="moon">星月光环</button>
+            <button type="button" class="style-pill" data-topper="heart">天使爱心</button>
+          </div>
+        </div>
+
+        <div class="control-block mb-0">
+          <div class="control-label">彩灯与飘雪氛围</div>
+          <div class="dual-pills">
+            <div class="pill-row" id="light-pills">
+              <button type="button" class="style-pill is-active" data-lights="warm">暖金流光</button>
+              <button type="button" class="style-pill" data-lights="candy">梦幻糖果</button>
+              <button type="button" class="style-pill" data-lights="pearl">珍珠银星</button>
+            </div>
+            <div class="pill-row" id="snow-pills">
+              <button type="button" class="style-pill is-active" data-snow="soft">浪漫飘雪</button>
+              <button type="button" class="style-pill" data-snow="heavy">鹅毛大雪</button>
+              <button type="button" class="style-pill" data-snow="stardust">流光星尘</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card panel-card">
+        <div class="card-head">
+          <h2 class="card-title">3. 亲手挂装饰 &amp; 心愿小牌</h2>
+          <span class="card-sub">点击即可挂到树上</span>
+        </div>
+
+        <div class="control-block">
+          <div class="label-line">
+            <span class="control-label mb-0">点选挂饰（也可直接在树上点位置挂）</span>
+            <button type="button" class="text-link-btn" id="btn-clear-custom">重置挂饰</button>
+          </div>
+          <div class="ornament-grid" id="ornament-grid">
+            <button type="button" class="orn-btn is-selected" data-orn="bow"><span>🎀</span><i>蝴蝶结</i></button>
+            <button type="button" class="orn-btn" data-orn="bauble"><span>🔮</span><i>水晶球</i></button>
+            <button type="button" class="orn-btn" data-orn="ginger"><span>🍪</span><i>姜饼人</i></button>
+            <button type="button" class="orn-btn" data-orn="cane"><span>🍬</span><i>拐杖糖</i></button>
+            <button type="button" class="orn-btn" data-orn="snowflake"><span>❄️</span><i>冰晶雪花</i></button>
+            <button type="button" class="orn-btn" data-orn="bell"><span>🔔</span><i>金铃铛</i></button>
+            <button type="button" class="orn-btn" data-orn="star"><span>⭐</span><i>珍珠星</i></button>
+            <button type="button" class="orn-btn" data-orn="heart"><span>💖</span><i>甜心挂件</i></button>
+            <button type="button" class="orn-btn" data-orn="snowman"><span>⛄</span><i>小雪人</i></button>
+            <button type="button" class="orn-btn" data-orn="gift"><span>🎁</span><i>小礼盒</i></button>
+          </div>
+          <div class="orn-action-row">
+            <button type="button" class="chip-btn chip-rose" id="btn-hang-now">+ 把选中挂饰挂上树</button>
+            <button type="button" class="chip-btn" id="btn-undo-orn">撤销上一个</button>
+            <span class="orn-count" id="orn-count">树上挂饰 14 件</span>
+          </div>
+        </div>
+
+        <div class="control-block mb-0">
+          <div class="control-label">给树挂上好运心愿签（最多同时挂 3 张）</div>
+          <div class="wish-tags" id="wish-tags">
+            <button type="button" class="wish-tag is-active" data-tag="平安喜乐">平安喜乐</button>
+            <button type="button" class="wish-tag is-active" data-tag="暴富好运">暴富好运</button>
+            <button type="button" class="wish-tag" data-tag="期末全过">期末全过</button>
+            <button type="button" class="wish-tag" data-tag="高分上岸">高分上岸</button>
+            <button type="button" class="wish-tag" data-tag="热恋脱单">热恋脱单</button>
+            <button type="button" class="wish-tag" data-tag="暴瘦变美">暴瘦变美</button>
+            <button type="button" class="wish-tag" data-tag="友谊万岁">友谊万岁</button>
+            <button type="button" class="wish-tag" data-tag="顺遂无忧">顺遂无忧</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>自己手搓的免费可爱小工具 · 零水印零广告 · 纯本地渲染保护隐私</p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop is-hidden" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">专属圣诞树高清图（无水印）</h3>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-preview-img" alt="专属圣诞树高清海报预览" />
+        <p class="modal-hint" id="modal-hint">若未自动下载，直接长按上方图片即可保存到手机相册</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btn-modal-save">再次保存</button>
+        <button type="button" class="btn btn-soft" id="btn-modal-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
